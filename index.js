@@ -90,7 +90,7 @@ class HaivisionKbEncoderInstance extends InstanceBase {
 
 	reconnect(timeout = 0) {
 		this.disconnect()
-		this.polling = setTimeout(this.init.bind(this), timeout)
+		this.polling = setTimeout(() => this.init(this.config), timeout)
 	}
 
 	getStatusName(status) {
@@ -104,9 +104,9 @@ class HaivisionKbEncoderInstance extends InstanceBase {
 		const feedbacks = {
 			state: {
 				type: 'boolean',
-				label: 'Channel state',
+				name: 'Channel state',
 				description: 'This feedback is true if selected channel is in a specified state.',
-				style: {
+				defaultStyle: {
 					color: combineRgb(255,255,255),
 					bgcolor: combineRgb(51, 102, 0)
 				},
@@ -135,9 +135,9 @@ class HaivisionKbEncoderInstance extends InstanceBase {
 			},
 			input_status: {
 				type: 'boolean',
-				label: 'Channel input status',
+				name: 'Channel input status',
 				description: 'This feedback is true if selected channel is in a specified status.',
-				style: {
+				defaultStyle: {
 					color: combineRgb(255,255,255),
 					bgcolor: combineRgb(51, 102, 0)
 				},
@@ -162,9 +162,9 @@ class HaivisionKbEncoderInstance extends InstanceBase {
 			},
 			output_status: {
 				type: 'boolean',
-				label: 'Channel output status',
+				name: 'Channel output status',
 				description: 'This feedback is true if selected channel is in a specified status.',
-				style: {
+				defaultStyle: {
 					color: combineRgb(255,255,255),
 					bgcolor: combineRgb(51, 102, 0)
 				},
@@ -189,9 +189,9 @@ class HaivisionKbEncoderInstance extends InstanceBase {
 			},
 			armed: {
 				type: 'boolean',
-				label: 'Channel armed',
+				name: 'Channel armed',
 				description: 'This feedback is true based on armed status.',
-				style: {
+				defaultStyle: {
 					color: combineRgb(255,255,255),
 					bgcolor: combineRgb(51, 102, 0)
 				},
@@ -494,7 +494,7 @@ class HaivisionKbEncoderInstance extends InstanceBase {
 	getConfigFields() {
 		return [
 			{
-				type: 'text',
+				type: 'static-text',
 				id: 'info',
 				width: 12,
 				label: 'Information',
@@ -534,7 +534,7 @@ class HaivisionKbEncoderInstance extends InstanceBase {
 				options: [
 					{
 						type: 'dropdown',
-						name: 'Channel',
+						label: 'Channel',
 						id: 'channel',
 						choices: this.channels_list,
 					},
